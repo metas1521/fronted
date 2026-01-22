@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMRX Frontend - Keep Alive</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .status {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .time {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 BMRX Frontend</h1>
+        <div class="status pulse">
+            ✅ SERVICIO ACTIVO
+        </div>
+        <div class="time" id="time"></div>
+        <div style="margin-top: 30px; font-size: 14px; opacity: 0.7;">
+            Keep-alive system running<br>
+            Pinging every 4 minutes
+        </div>
+    </div>
+
+    <script>
+        // Actualizar tiempo cada segundo
+        function updateTime() {
+            document.getElementById('time').textContent = new Date().toLocaleString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Ping cada 4 minutos para mantener vivo
+        setInterval(() => {
+            console.log('🔄 Keep-alive ping:', new Date().toISOString());
+            
+            // Hacer ping a sí mismo
+            fetch(window.location.href, { 
+                method: 'HEAD',
+                cache: 'no-cache'
+            }).then(() => {
+                console.log('✅ Self-ping successful');
+            }).catch(err => {
+                console.log('❌ Self-ping failed:', err);
+            });
+        }, 240000); // 4 minutos
+
+        // Ping al backend cada 5 minutos
+        setInterval(() => {
+            fetch('/api/health', { 
+                method: 'GET',
+                cache: 'no-cache'
+            }).then(() => {
+                console.log('✅ Backend ping successful');
+            }).catch(err => {
+                console.log('❌ Backend ping failed:', err);
+            });
+        }, 300000); // 5 minutos
+    </script>
+</body>
+</html>

@@ -19,6 +19,14 @@ export const getApiBaseUrl = (): string => {
         return 'http://localhost:5000';
     }
     
+    // PRIORIDAD 1.5: Si estamos en Replit, usar URL del backend de Replit
+    if (hostname.includes('replit.dev')) {
+        // URL fija del backend para producción
+        const replitBackendUrl = 'https://workspace.ghostsetshostse.replit.dev';
+        console.log('🌐 [API] Detectado entorno Replit, usando backend:', replitBackendUrl);
+        return replitBackendUrl;
+    }
+    
     // PRIORIDAD 2: Variable global inyectada por config.js (auto-generada por script de actualización)
     if ((window as any).__BACKEND_URL__) {
         const injectedUrl = (window as any).__BACKEND_URL__;

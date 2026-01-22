@@ -1,0 +1,15 @@
+# Replit Configuration for BMRX Frontend
+run = "npm run start-with-keepalive"
+hidden = ["node_modules", ".git", "dist", "*.log"]
+
+[env]
+NODE_ENV = "development"
+VITE_API_URL = "http://localhost:5000"
+
+[deployment]
+run = ["npm", "run", "start-with-keepalive"]
+deploymentTarget = "cloudrun"
+
+[packager]
+language = "nodejs"
+packageManager = "npm"
